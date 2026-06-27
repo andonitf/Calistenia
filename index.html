@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calistenia</title>
+  <meta name="description" content="Tu calistenia desde cero: entrenamientos guiados de 30 minutos en casa." />
+  <meta name="theme-color" content="#115e4c" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calistenia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    html,body{margin:0;background:#f2f3f0}
+    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f2f3f0;color:#115e4c;font-family:system-ui,-apple-system,sans-serif;z-index:9999;transition:opacity .35s}
+    #splash .mk{width:74px;height:74px;border-radius:20px;background:#115e4c;display:flex;align-items:center;justify-content:center;color:#f2f3f0;font-weight:800;font-size:38px;box-shadow:0 12px 30px rgba(17,94,76,.3)}
+    #splash p{margin:16px 0 0;font-weight:700;letter-spacing:.18em;font-size:13px;color:#5b6470}
+    .hide{opacity:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="splash"><div class="mk">C</div><p>CALISTENIA</p></div>
+  <script src="app.js"></script>
+  <script>
+    // Ocultar splash cuando la app monta
+    (function(){
+      var s=document.getElementById('splash');
+      var t=setInterval(function(){
+        if(document.querySelector('#root').childElementCount>0){clearInterval(t);s.classList.add('hide');setTimeout(function(){s.remove();},400);}
+      },60);
+      setTimeout(function(){clearInterval(t);if(s){s.classList.add('hide');setTimeout(function(){s&&s.remove();},400);}},6000);
+    })();
+    // Registrar service worker (funcionamiento sin conexión)
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',function(){
+        navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(e){console.warn('SW no registrado:',e);});
+      });
+    }
+  </script>
+</body>
+</html>
